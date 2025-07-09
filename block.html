@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus - Site Blocked</title>
+    <link rel="stylesheet" href="block.css">
+</head>
+<body>
+    <div class="container">
+        <div class="warning-icon">⚠️</div>
+        <h1>Focus Mode Active</h1>
+        <p class="blocked-message">
+            This site is blocked to help you stay focused.
+        </p>
+        <div class="site-info">
+            <strong>Blocked pattern:</strong> <span id="pattern-name"></span><br>
+            <strong>Destination:</strong> <span id="original-url"></span>
+        </div>
+        
+        <div class="confirmation-section">
+            <p class="confirmation-prompt">
+                If you really need to visit this site, type the following text exactly:
+            </p>
+            <div class="confirmation-text" id="required-text">
+                I understand the consequences of my actions
+            </div>
+            <input type="text" id="confirmation-input" placeholder="Type the confirmation text here..." />
+            <div class="button-group">
+                <button id="proceed-btn" disabled>Proceed to Site</button>
+                <button id="go-back-btn">Go Back</button>
+            </div>
+        </div>
+        
+        <div class="tips">
+            <h3>💡 Focus Tips:</h3>
+            <ul>
+                <li>Take a deep breath and think about your goals</li>
+                <li>Consider what you really need to accomplish today</li>
+                <li>Maybe try a quick walk or drink some water instead</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script src="block.js"></script>
+</body>
+</html> 
