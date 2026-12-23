@@ -80,11 +80,17 @@ async function addPattern() {
     const nameInput = document.getElementById('pattern-name');
     const regexInput = document.getElementById('pattern-regex');
     
-    const name = nameInput.value.trim();
-    const regex = regexInput.value.trim();
+    const rawRegex = regexInput.value.trim();
+    const regex = domainToRegex(rawRegex) || rawRegex;
+    // A plain domain needs no name; it names itself
+    const name = nameInput.value.trim() || (regex !== rawRegex ? rawRegex : '');
     
-    if (!name || !regex) {
-        showStatus('Please enter both pattern name and regex', 'error');
+    if (!regex) {
+        showStatus('Please enter a domain or regex', 'error');
+        return;
+    }
+    if (!name) {
+        showStatus('Please enter a pattern name', 'error');
         return;
     }
     
@@ -155,7 +161,8 @@ async function togglePattern(index) {
 }
 
 async function testPattern() {
-    const regex = document.getElementById('pattern-regex').value.trim();
+    const rawRegex = document.getElementById('pattern-regex').value.trim();
+    const regex = domainToRegex(rawRegex) || rawRegex;
     
     if (!regex) {
         showStatus('Please enter a regex pattern to test', 'error');
@@ -204,6 +211,16 @@ function showStatus(message, type) {
     setTimeout(() => {
         statusDiv.style.display = 'none';
     }, 3000);
+}
+
+// Turns a plain domain like "youtube.com" into a regex matching that host and
+// its subdomains. Returns null if the input isn't a plain domain.
+function domainToRegex(input) {
+    const domain = input.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, '');
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(domain) || /[\\()|*+?^$\[\]]/.test(input)) {
+        return null;
+    }
+    return `^https?://([^/]*\\.)?${domain.replace(/\./g, '\\.')}(/|$)`;
 }
 
 function escapeHtml(text) {
